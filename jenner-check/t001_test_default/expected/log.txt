@@ -1,0 +1,57 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          filename logger temp; /* main.sas points this at log/logger.txt; a temp file here */
+NOTE: Fileref LOGGER assigned to temp file.
+3
+4          %macro test_default;
+5            %local test_passed;
+6            %let test_passed = TRUE;
+7
+8            /* default test to show template for test macros */
+9
+10           data _null_;
+11             file logger mod;
+12             put "Running the default test";
+13           run;
+14
+15           %put Running test_default;
+16
+17           %* default test passes true;
+18
+19
+20           %if &test_passed = TRUE
+21            %then %do;
+22                     %put default_test : test passed;
+23                     data _null_;
+24                       file logger mod;
+25                       put "default test reports test passed.";
+26                     run;
+27                  %end;
+28
+29           %else %do;
+30                    %put default_test : test failed;
+31                     data _null_;
+32                       file logger mod;
+33                       put "default test reports test failed.";
+34                     run;
+35                 %end;
+36
+37         %mend test_default;
+38
+39         %test_default;
+NOTE: Writing to fileref logger (<tmpfile>
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+Running test_default
+default_test : test passed
+NOTE: Writing to fileref logger (<tmpfile>
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

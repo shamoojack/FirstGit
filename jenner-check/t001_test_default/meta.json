@@ -1,0 +1,1 @@
+{"bundle":"t001_test_default","source_file":"test/test_default.sas","source_blob_sha":"cbfde5f14f8cccc9881dd5f06610f813b54328ab","source_commit":"001bc6256f798ed2b59756b8a5b6281985880488","notes":"test_default macro and its call, byte-identical; autoexec only assigns the LOGGER fileref that main.sas defines at project_root/log/logger.txt, as a temp file."}
