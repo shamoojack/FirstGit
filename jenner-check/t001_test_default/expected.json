@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-13T07:00:00Z",
+  "_captured_run_id": "r_cea7a93706bd4e3d88579d62702baa51",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "Running test_default",
+    "default_test : test passed",
+    "NOTE: Fileref LOGGER assigned to temp file."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
